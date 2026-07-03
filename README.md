@@ -1,36 +1,94 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Observatorio de Género en Ciencia e Ingeniería · USM
 
-## Getting Started
+Sitio web del Observatorio de Género en Ciencia e Ingeniería de la Universidad
+Técnica Federico Santa María. Reemplazo moderno del sitio
+[observatoriodegenero.usm.cl](https://observatoriodegenero.usm.cl/), construido
+con **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS v4** y un CMS
+**headless con Sanity** (Studio embebido en `/studio`).
 
-First, run the development server:
+## Características
+
+- Rediseño moderno, responsive y accesible.
+- Secciones: Inicio, Quiénes Somos, Noticias (listado + detalle), Vínculos,
+  Archivos, Investigaciones, Publicaciones, Datos y Contacto.
+- Gestión de contenido desde **Sanity Studio** embebido (`/studio`).
+- **Funciona desde el primer arranque**: incluye contenido de respaldo real
+  extraído del sitio original; al configurar y sembrar Sanity, ese contenido
+  pasa a gestionarse desde el CMS.
+- SEO: metadata, Open Graph, `sitemap.xml` y `robots.txt`.
+
+## Requisitos
+
+- Node.js 20.9+ (recomendado 22).
+- Una cuenta gratuita en [sanity.io](https://www.sanity.io) (para el CMS).
+
+## Puesta en marcha
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000). Sin configurar Sanity, el
+sitio ya se ve con el contenido de respaldo.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Configurar el CMS (Sanity)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Crea un proyecto gratuito en [sanity.io](https://www.sanity.io) (o ejecuta
+   `npm create sanity@latest` y reutiliza su Project ID).
+2. Copia `.env.local.example` a `.env.local` y completa:
+   - `NEXT_PUBLIC_SANITY_PROJECT_ID`
+   - `NEXT_PUBLIC_SANITY_DATASET` (normalmente `production`)
+   - `SANITY_API_WRITE_TOKEN` (token con permisos de escritura, solo para el seed)
+3. En el panel de Sanity, agrega `http://localhost:3000` (y tu dominio de
+   producción) en **API → CORS Origins**, con credenciales habilitadas.
+4. Arranca y entra a [http://localhost:3000/studio](http://localhost:3000/studio)
+   para editar el contenido.
 
-## Learn More
+## Sembrar contenido real
 
-To learn more about Next.js, take a look at the following resources:
+Con `.env.local` configurado (incluido el token de escritura):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run seed
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Esto crea/actualiza la configuración del sitio, la página «Quiénes Somos», el
+equipo y las noticias, descargando las imágenes de portada desde el sitio
+original y subiéndolas como assets de Sanity. Es idempotente (se puede repetir).
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Script          | Descripción                         |
+| --------------- | ----------------------------------- |
+| `npm run dev`   | Servidor de desarrollo (Turbopack). |
+| `npm run build` | Build de producción.                |
+| `npm run start` | Sirve el build de producción.       |
+| `npm run lint`  | ESLint.                             |
+| `npm run seed`  | Importa el contenido real a Sanity. |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Estructura
+
+```
+app/
+  (site)/            # Páginas públicas (con header/footer)
+  studio/            # Sanity Studio embebido (/studio)
+  sitemap.ts, robots.ts
+components/           # UI (Header, Footer, Hero, cards, etc.)
+lib/                 # Consultas GROQ, tipos, fetch, contenido de respaldo
+sanity/              # Cliente, esquemas y configuración del Studio
+scripts/seed.ts      # Importador de contenido
+```
+
+## Despliegue
+
+Recomendado en [Vercel](https://vercel.com): importa el repositorio, define las
+mismas variables de entorno y agrega el dominio en los CORS Origins de Sanity.
+Cambia la constante `SITE_URL` en `app/sitemap.ts` y `app/robots.ts`, y
+`metadataBase` en `app/layout.tsx`, por tu dominio final.
+
+## Notas
+
+- El contenido de respaldo (`lib/fallback.ts`) referencia imágenes del sitio
+  original. Tras sembrar Sanity, conviene revisar textos completos de cada
+  noticia y subir las fotografías del equipo desde el Studio.
