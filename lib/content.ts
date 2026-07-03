@@ -2,6 +2,8 @@ import "server-only";
 
 import { urlForImage } from "@/sanity/image";
 
+import type { PortableTextBlock } from "next-sanity";
+
 import {
   getLatestPosts,
   getPost,
@@ -9,6 +11,7 @@ import {
   getResource,
   getResources,
   getTeam,
+  getTeamMember,
 } from "./api";
 import {
   fallbackPosts,
@@ -17,7 +20,18 @@ import {
   type CardPost,
 } from "./fallback";
 import { basePathForType } from "./sections";
-import type { Post, ResourceItem, ResourceType, TeamMember } from "./types";
+import type {
+  Post,
+  ResourceItem,
+  ResourceType,
+  TeamLinks,
+  TeamMember,
+} from "./types";
+
+// Ruta de la página de detalle de una persona del equipo.
+export function teamMemberHref(slug: string): string {
+  return `/quienes-somos/${slug}`;
+}
 
 function postImage(p: Post): string {
   if (p.coverImage?.asset?._ref) {
@@ -45,7 +59,13 @@ export async function getCardPosts(limit?: number): Promise<CardPost[]> {
   return limit ? fallbackPosts.slice(0, limit) : fallbackPosts;
 }
 
-export type TeamCardData = { id: string; name: string; role?: string; imageUrl?: string };
+export type TeamCardData = {
+  id: string;
+  name: string;
+  role?: string;
+  imageUrl?: string;
+  href?: string;
+};
 
 export async function getTeamCards(): Promise<TeamCardData[]> {
   const team = await getTeam();
@@ -57,9 +77,62 @@ export async function getTeamCards(): Promise<TeamCardData[]> {
       imageUrl: m.photo?.asset?._ref
         ? urlForImage(m.photo).width(480).height(480).url()
         : undefined,
+      href: m.slug ? teamMemberHref(m.slug) : undefined,
     }));
   }
-  return fallbackTeam.map((m, i) => ({ id: `t${i}`, name: m.name, role: m.role }));
+  return fallbackTeam.map((m, i) => ({
+    id: `t${i}`,
+    name: m.name,
+    role: m.role,
+    href: teamMemberHref(m.slug),
+  }));
+}
+
+// Forma normalizada de una persona para su página de detalle, unificando
+// los datos de Sanity (bio en Portable Text) y el respaldo (bio en párrafos).
+export type TeamDetailData = {
+  name: string;
+  role?: string;
+  imageUrl?: string;
+  degrees?: string[];
+  researchAreas?: string;
+  links?: TeamLinks;
+  bioBlocks?: PortableTextBlock[];
+  bioParagraphs?: string[];
+};
+
+export async function getTeamMemberForDetail(
+  slug: string,
+): Promise<TeamDetailData | null> {
+  const m = await getTeamMember(slug);
+  if (m) {
+    return {
+      name: m.name,
+      role: m.role,
+      imageUrl: m.photo?.asset?._ref
+        ? urlForImage(m.photo).width(640).height(640).url()
+        : undefined,
+      degrees: m.degrees,
+      researchAreas: m.researchAreas,
+      links: m.links,
+      bioBlocks: m.bio,
+    };
+  }
+  const fb = fallbackTeam.find((t) => t.slug === slug);
+  if (!fb) return null;
+  return {
+    name: fb.name,
+    role: fb.role,
+    imageUrl: fb.photoUrl,
+    degrees: fb.degrees,
+    researchAreas: fb.researchAreas,
+    links: fb.links,
+    bioParagraphs: fb.bio,
+  };
+}
+
+export function getTeamMemberSlugs(): string[] {
+  return fallbackTeam.map((m) => m.slug);
 }
 
 // Para el detalle de noticia: intenta Sanity y, si no hay, usa el respaldo.

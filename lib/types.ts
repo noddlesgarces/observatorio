@@ -18,13 +18,23 @@ export type Post = {
   body?: PortableTextBlock[];
 };
 
+export type TeamLinks = {
+  website?: string;
+  scholar?: string;
+  linkedin?: string;
+  orcid?: string;
+};
+
 export type TeamMember = {
   _id: string;
   name: string;
   slug?: string;
   role?: string;
   photo?: SanityImage;
+  degrees?: string[];
   bio?: PortableTextBlock[];
+  researchAreas?: string;
+  links?: TeamLinks;
   order?: number;
 };
 

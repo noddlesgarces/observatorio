@@ -29,10 +29,35 @@ export const teamMember = defineType({
       options: { hotspot: true },
     }),
     defineField({
+      name: "degrees",
+      title: "Títulos / grados",
+      type: "array",
+      of: [{ type: "string" }],
+      description: "Un título por línea (ej. «Doctora en Filosofía, Universidad de Deusto»).",
+    }),
+    defineField({
       name: "bio",
       title: "Biografía",
       type: "array",
       of: [{ type: "block" }],
+    }),
+    defineField({
+      name: "researchAreas",
+      title: "Líneas de investigación",
+      type: "text",
+      rows: 3,
+    }),
+    defineField({
+      name: "links",
+      title: "Enlaces externos",
+      type: "object",
+      options: { collapsible: true, collapsed: true },
+      fields: [
+        { name: "website", title: "Sitio web / Academia", type: "url" },
+        { name: "scholar", title: "Google Scholar", type: "url" },
+        { name: "linkedin", title: "LinkedIn", type: "url" },
+        { name: "orcid", title: "ORCID", type: "url" },
+      ],
     }),
     defineField({
       name: "order",

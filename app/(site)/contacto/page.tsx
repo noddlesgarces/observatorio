@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 
-import Link from "next/link";
-
 import { Container } from "@/components/Container";
 import { PageHeader } from "@/components/PageHeader";
 import { getSettings } from "@/lib/api";
@@ -67,18 +65,6 @@ export default async function ContactoPage() {
           <p className="mt-1 leading-relaxed text-muted">
             Valparaíso · Santiago, Chile
           </p>
-          <div className="mt-6 border-t border-line pt-6 text-sm text-muted">
-            <p>
-              Para gestión de contenidos del sitio, ingresa al{" "}
-              <Link
-                href="/studio"
-                className="font-semibold text-brand hover:text-accent"
-              >
-                panel de administración
-              </Link>
-              .
-            </p>
-          </div>
         </div>
       </Container>
     </>

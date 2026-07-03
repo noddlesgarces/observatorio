@@ -13,7 +13,9 @@ import {
   resourcesByTypeQuery,
   sectionsSettingsQuery,
   settingsQuery,
+  teamMemberBySlugQuery,
   teamQuery,
+  teamSlugsQuery,
 } from "./queries";
 import type {
   AboutPage,
@@ -65,6 +67,14 @@ export function getPostSlugs() {
 
 export function getTeam() {
   return safeFetch<TeamMember[]>(teamQuery, {}, []);
+}
+
+export function getTeamMember(slug: string) {
+  return safeFetch<TeamMember | null>(teamMemberBySlugQuery, { slug }, null);
+}
+
+export function getTeamSlugs() {
+  return safeFetch<string[]>(teamSlugsQuery, {}, []);
 }
 
 export function getAbout() {

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 
 import type { TeamCardData } from "@/lib/content";
 
@@ -13,8 +14,8 @@ function initials(name: string) {
 }
 
 export function TeamCard({ member }: { member: TeamCardData }) {
-  return (
-    <article className="group flex flex-col items-center rounded-2xl border border-line bg-paper p-6 text-center shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-brand/10">
+  const inner = (
+    <>
       <div className="relative h-24 w-24 overflow-hidden rounded-full ring-4 ring-soft">
         {member.imageUrl ? (
           <Image
@@ -32,12 +33,25 @@ export function TeamCard({ member }: { member: TeamCardData }) {
           </div>
         )}
       </div>
-      <h3 className="mt-4 font-display text-base font-bold text-ink">
+      <h3 className="mt-4 font-display text-base font-bold text-ink group-hover:text-brand">
         {member.name}
       </h3>
       {member.role && (
-        <p className="mt-1 text-sm text-muted">{member.role}</p>
+        <p className="mt-1 line-clamp-2 text-sm text-muted">{member.role}</p>
       )}
-    </article>
+    </>
   );
+
+  const className =
+    "group flex h-full flex-col items-center rounded-2xl border border-line bg-paper p-6 text-center shadow-sm transition-all hover:-translate-y-1 hover:shadow-lg hover:shadow-brand/10";
+
+  if (member.href) {
+    return (
+      <Link href={member.href} className={className}>
+        {inner}
+      </Link>
+    );
+  }
+
+  return <article className={className}>{inner}</article>;
 }

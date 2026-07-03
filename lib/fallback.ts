@@ -117,27 +117,333 @@ export const fallbackPosts: CardPost[] = [
   },
 ];
 
-export type FallbackTeam = { name: string; role?: string; photoUrl?: string };
+export type TeamLinks = {
+  website?: string;
+  scholar?: string;
+  linkedin?: string;
+  orcid?: string;
+};
+
+export type FallbackTeam = {
+  name: string;
+  slug: string;
+  role?: string;
+  photoUrl?: string;
+  degrees?: string[];
+  bio?: string[];
+  researchAreas?: string;
+  links?: TeamLinks;
+};
 
 export const fallbackTeam: FallbackTeam[] = [
-  { name: "Lorena Zuchel", role: "Fundadora e investigadora principal", photoUrl: `${IMG}/2026/03/Foto-Lorena.jpg` },
-  { name: "Claudia López", role: "Investigadora", photoUrl: `${IMG}/2026/03/Foto-2.jpg` },
-  { name: "Paulina Santander", role: "Investigadora", photoUrl: `${IMG}/2026/03/Foto-Paulina.jpg` },
-  { name: "Andrea Vásquez", role: "Investigadora", photoUrl: `${IMG}/2026/03/Foto-Andrea.jpg` },
-  { name: "Pamela Soto", role: "Investigadora", photoUrl: `${IMG}/2026/03/Foto-Pamela.jpeg` },
-  { name: "Yesenia Alegre", role: "Investigadora", photoUrl: `${IMG}/2026/03/Foto-perfil-2.jpg` },
-  { name: "Yessica Aguilera", role: "Investigadora", photoUrl: `${IMG}/2024/07/Jessica.jpg` },
-  { name: "Claudia Grandón", role: "Investigadora", photoUrl: `${IMG}/2016/07/ClaudiaGrandon-colaboradora.jpeg` },
-  { name: "Fernanda Carvajal", role: "Investigadora", photoUrl: `${IMG}/2026/03/Foto-Fernanda.jpg` },
-  { name: "Ainhoa Vásquez", role: "Investigadora", photoUrl: `${IMG}/2026/03/Foto-Ainhoa.jpg` },
-  { name: "Angela Cifuentes", role: "Investigadora", photoUrl: `${IMG}/2026/03/Foto-Angela.jpeg` },
-  { name: "Mariana Paludi", role: "Investigadora", photoUrl: `${IMG}/2026/03/Foto-Mariana.jpeg` },
-  { name: "Daniel Manzano", role: "Investigador", photoUrl: `${IMG}/2026/03/Foto-Daniel.jpg` },
-  { name: "Heilym Ramírez", role: "Investigadora", photoUrl: `${IMG}/2026/03/Foto-Heilym.png` },
-  { name: "Martha Claros", role: "Investigadora", photoUrl: `${IMG}/2026/03/Foto-Martha.jpeg` },
-  { name: "Valeria Palma", role: "Investigadora", photoUrl: `${IMG}/2026/03/Sin-titulo-400-x-400-px-1.png` },
-  { name: "Claudia Alvarado", role: "Investigadora", photoUrl: `${IMG}/2026/03/Foto-Claudia.jpg` },
-  { name: "Cecilia Reyes", role: "Investigadora", photoUrl: `${IMG}/2026/04/CECILIA-REYES-PARA-WEB-400x400-1.png` },
+  {
+    name: "Lorena Zuchel",
+    slug: "team-lorena",
+    role: "Miembro fundadora del Observatorio de Género y académica del Departamento de Estudios Humanísticos USM",
+    photoUrl: `${IMG}/2026/03/Foto-Lorena.jpg`,
+    degrees: [
+      "Bachiller en Filosofía y Humanidades, Universidad Alberto Hurtado",
+      "Licenciada en Filosofía, Universidad Alberto Hurtado",
+      "Doctora en Filosofía, Universidad de Deusto",
+    ],
+    bio: [
+      "Es bachiller en filosofía y humanidades y licenciada en filosofía por la Universidad Alberto Hurtado, y doctora en filosofía por la Universidad de Deusto. Ha ejercido como profesora de filosofía en pregrado y postgrado en varias universidades chilenas, enseñando principalmente historia de la filosofía, ética y filosofía latinoamericana. Ha sido investigadora responsable y patrocinante de proyectos Fondecyt del Gobierno de Chile.",
+      "Ha escrito artículos y capítulos de libros, con especial dedicación en el pensamiento de Ignacio Ellacuría y de Raúl Fornet-Betancourt. Ha coeditado varios libros, entre ellos Contrabandos: Escrituras y Políticas en la frontera entre Bolivia y Chile (2016), La universidad chilena en los albores del siglo XX (2016), DesHechos: lo que no se ve de lo tecnológico como desafío (2017) e Interculturalidad y Reconocimiento (2019). Es coordinadora de Las Américas de la Escuela Internacional de Filosofía Intercultural.",
+    ],
+    researchAreas: "Filosofía intercultural y feminismo interseccional",
+    links: { website: "https://utfsm.academia.edu/LorenaZuchel" },
+  },
+  {
+    name: "Claudia López",
+    slug: "claudia-lopez",
+    role: "Profesora asociada UTFSM e investigadora principal en CENIA",
+    photoUrl: `${IMG}/2026/03/Foto-2.jpg`,
+    degrees: [
+      "Ph.D. in Information Sciences and Technology (2016), University of Pittsburgh",
+      "Magíster en Ciencia de la Ingeniería Informática (2006), Universidad Técnica Federico Santa María",
+      "Ingeniería Civil Informática (2006), Universidad Técnica Federico Santa María",
+    ],
+    bio: [
+      "Es ingeniera civil en informática y obtuvo su doctorado en Ciencias y Tecnologías de la Información en la Universidad de Pittsburgh. Su investigación se enfoca en la inteligencia artificial (IA) centrada en las personas y la interacción humano-computador (HCI). Le interesa particularmente cómo los ciudadanos perciben la IA, mejorar su transparencia y promover un enfoque sociotécnico de la IA en el discurso público.",
+    ],
+    researchAreas: "IA centrada en las personas e interacción humano-computador (HCI)",
+    links: {
+      website: "https://claudialopezmoncada.com/",
+      scholar: "https://scholar.google.com/citations?user=vw1dhvcAAAAJ&hl=en",
+      linkedin: "https://www.linkedin.com/in/claudia-lopez-0218164",
+    },
+  },
+  {
+    name: "Paulina Santander",
+    slug: "paulina-santander",
+    role: "Docente adjunta del Departamento de Estudios Humanísticos y cofundadora del Observatorio de Género",
+    photoUrl: `${IMG}/2026/03/Foto-Paulina.jpg`,
+    degrees: [
+      "Psicóloga y Licenciada en Psicología (2010), Universidad de Valparaíso",
+      "Magíster en Comunicación y Educación (2014), Universidad Autónoma de Barcelona",
+      "Doctora en Psicología (2018), Pontificia Universidad Católica de Valparaíso",
+    ],
+    bio: [
+      "Es docente adjunta del Departamento de Estudios Humanísticos de la UTFSM y cofundadora del Observatorio de Género en Ciencias e Ingeniería. Es psicóloga, magíster en Comunicación y Educación, y doctora en Psicología por la Pontificia Universidad Católica de Valparaíso.",
+      "Sus líneas de investigación se centran en las trayectorias estudiantiles del área STEM desde un enfoque interseccional de género, así como en género y emprendimiento, con especial énfasis en mujeres microempresarias. Además, posee un área de trabajo en vinculación con el medio orientada a género, brechas digitales y microemprendimiento.",
+    ],
+    researchAreas: "Género y STEM; emprendimiento y género",
+    links: { scholar: "https://scholar.google.com/citations?user=InFZfZsAAAAJ&hl=es" },
+  },
+  {
+    name: "Andrea Vásquez",
+    slug: "andrea-vasquez",
+    role: "Docente adjunta del Departamento de Informática USM y jefa de la unidad de educación a distancia",
+    photoUrl: `${IMG}/2026/03/Foto-Andrea.jpg`,
+    degrees: [
+      "Ingeniera Civil de Computación",
+      "Doctora en Ciencias de la Ingeniería, mención informática educativa, Pontificia Universidad Católica",
+    ],
+    bio: [
+      "Es docente adjunta del Departamento de Informática de la USM y coordina el curso de Programación en Casa Central, que atiende a más de 900 estudiantes por semestre. Sus publicaciones recientes se centran en la investigación formativa en STEM. Fue la primera directora de acompañamiento estudiantil en la USM, liderando iniciativas de apoyo académico y psicoeducativo orientadas a mejorar la retención y la titulación oportuna. Actualmente ejerce como jefa de la unidad de educación a distancia.",
+    ],
+    researchAreas: "Tecnología educativa, enseñanza de la computación y aprendizaje colaborativo apoyado por computador",
+    links: { scholar: "https://scholar.google.com/citations?hl=en&user=ld-uISgAAAAJ" },
+  },
+  {
+    name: "Pamela Soto",
+    slug: "pamela-soto-2",
+    role: "Directora de Género e investigadora del Observatorio de Género USM",
+    photoUrl: `${IMG}/2026/03/Foto-Pamela.jpeg`,
+    degrees: ["Profesora y Licenciada en Filosofía", "Doctora en Filosofía"],
+    bio: [
+      "Doctora en Filosofía y directora de género en la USM. Es investigadora principal del Proyecto Anillo ATE220035, titulado Biopolítica, género y creación: nuevas formas de gobierno de la vida y las relaciones sociales de género. Integra la Red de Filósofas Feministas en Chile.",
+      "En 2023 publicó el libro María Zambrano. Los tiempos de la democracia con Editorial Herder de Barcelona, y cuenta con publicaciones en revistas nacionales e internacionales de filosofía política.",
+    ],
+    researchAreas: "Género y democracia, mujeres en STEM, y la obra de María Zambrano",
+    links: { orcid: "https://orcid.org/0000-0002-0316-0726" },
+  },
+  {
+    name: "Yesenia Alegre",
+    slug: "yesenia-alegre-valencia",
+    role: "Investigadora postdoctoral del Departamento de Estudios Humanísticos e investigadora del Observatorio de Género (USM)",
+    photoUrl: `${IMG}/2026/03/Foto-perfil-2.jpg`,
+    degrees: [
+      "Socióloga",
+      "Magíster en Estudios Culturales, Universidad ARCIS",
+      "Doctora en Estudios Interdisciplinarios sobre Pensamiento, Cultura y Sociedad, Universidad de Valparaíso",
+    ],
+    bio: [
+      "Es socióloga y doctora, con magíster en Estudios Culturales. Se desempeña como académica e investigadora en las áreas de Género y Sexualidades, Estudios Feministas y Trans, y Trayectorias de Mujeres en STEM.",
+      "Actualmente trabaja como investigadora postdoctoral en la USM y colabora profesionalmente con el Sindicato Afrodita de Valparaíso.",
+    ],
+    researchAreas: "Género y Sexualidades; Estudios Feministas y Trans; Trayectorias de Mujeres en STEM",
+    links: {
+      scholar: "https://scholar.google.com/citations?user=WJ9yG7YAAAAJ&hl=es",
+      linkedin: "https://www.linkedin.com/in/yesenia-alegre-valencia-87081253/",
+    },
+  },
+  {
+    name: "Yessica Aguilera",
+    slug: "yessica-alicia-aguilera-fuentes",
+    role: "Integrante del Observatorio de Género en Ciencia e Ingeniería (USM)",
+    photoUrl: `${IMG}/2024/07/Jessica.jpg`,
+    degrees: [
+      "Profesora de Inglés, Universidad de Concepción",
+      "Magíster en Innovación Curricular y Evaluación, Universidad del Desarrollo",
+      "Doctorado en Educación, Universidad Católica de la Santísima Concepción",
+    ],
+    bio: [
+      "Es Profesora de Inglés con posgrados en innovación curricular, evaluación y educación. Su carrera se centra en mejorar los procesos de enseñanza-aprendizaje en educación superior, especialmente mediante estrategias pedagógicas innovadoras y sistemas de evaluación formativa y sumativa.",
+      "Ha participado en proyectos de investigación sobre docencia y en estudios de género, particularmente en el análisis de las trayectorias académicas de estudiantes mujeres en carreras técnicas. Su trabajo integra una mirada crítica sobre las desigualdades educativas, buscando promover la inclusión, permanencia y éxito académico con perspectiva de género.",
+    ],
+    researchAreas: "Innovación curricular en educación superior; evaluación de los aprendizajes; didáctica del inglés; género y educación",
+  },
+  {
+    name: "Claudia Grandón",
+    slug: "claudia-grandon",
+    role: "Colaboradora del Observatorio de Género en Ciencia e Ingeniería (USM)",
+    photoUrl: `${IMG}/2016/07/ClaudiaGrandon-colaboradora.jpeg`,
+    degrees: [
+      "Ingeniera en Prevención de Riesgos",
+      "Magíster en Higiene Ocupacional, Universidad Politécnica de Cataluña",
+    ],
+    bio: [
+      "Es una profesional del área de Ingeniería en Prevención de Riesgos con formación de posgrado y diplomados en docencia universitaria, higiene ocupacional, gestión de riesgos de desastres y gestión logística. Obtuvo su Magíster en Higiene Ocupacional en la Universidad Politécnica de Cataluña y un Diplomado en Docencia Universitaria Basada en Competencias para la Formación Técnica en la UTFSM.",
+      "Trabaja en docencia y gestión académica en educación superior, y participa en la Mesa Regional de Vigilancia de Salud Ocupacional y en la Mesa Regional de Educación Superior para la Reducción del Riesgo de Desastres. Dirige el proyecto de investigación docente sobre orientaciones para el acompañamiento de trayectorias estudiantiles de mujeres en STEM en carreras técnicas de la UTFSM.",
+    ],
+    researchAreas: "Género y prevención de riesgos; trayectorias de mujeres en STEM",
+  },
+  {
+    name: "Fernanda Carvajal",
+    slug: "fernanda-carvajal",
+    role: "Investigadora Asistente del CONICET y del Instituto de Investigación en Estudios de Género (UBA)",
+    photoUrl: `${IMG}/2026/03/Foto-Fernanda.jpg`,
+    degrees: [
+      "Socióloga, Pontificia Universidad Católica de Chile",
+      "Magíster en Comunicación y Cultura, Universidad de Buenos Aires",
+      "Doctora en Ciencias Sociales, Universidad de Buenos Aires",
+    ],
+    bio: [
+      "Actualmente desarrolla un Fondecyt de Iniciación titulado «Huellas trans*históricas. Insistencias y desestabilizaciones en los dispositivos legales y narrativos de control de la diferencia sexo-genérica en Chile 1960-1990», radicado en el Observatorio de Género en Ciencia e Ingeniería de la USM.",
+      "Es autora del libro «La Convulsión coliza» (Yeguas del Apocalipsis 1987-1997) (Metales Pesados, 2023) y ha publicado artículos en revistas nacionales e internacionales. Integra la Red Conceptualismos del Sur y el Programa Sexo y Revolución del CeDInCI (UNSAM). Ha colaborado en la constitución de archivos comunitarios y de arte contemporáneo, como el Archivo de las Yeguas del Apocalipsis, el Archivo Colectivo de Acciones de Arte (CADA) y el Archivo del Sindicato Afrodita.",
+    ],
+    researchAreas: "Biopolítica; Estudios Feministas, Queer y Trans; Estética y Política",
+    links: {
+      website: "https://uba.academia.edu/FernandaCarvajal",
+      orcid: "https://orcid.org/0000-0001-8259-4532",
+    },
+  },
+  {
+    name: "Ainhoa Vásquez",
+    slug: "ainhoa-vasquez-mejias",
+    role: "Académica del Departamento de Estudios Humanísticos de la UTFSM",
+    photoUrl: `${IMG}/2026/03/Foto-Ainhoa.jpg`,
+    degrees: ["Doctora en Literatura, Pontificia Universidad Católica de Chile"],
+    bio: [
+      "Doctora en Literatura por la Pontificia Universidad Católica de Chile. Es académica del Departamento de Estudios Humanísticos de la Universidad Técnica Federico Santa María.",
+      "Ha publicado más de cuarenta artículos y capítulos de libros sobre narcocultura y violencia de género desde los estudios culturales. Es autora de los libros «Narcocultura. Masculinidad precaria, violencia y espectáculo» (Paidós, 2024), «No mirar: Tres razones para defender las narcoseries» (2020) y «Feminicidio en Chile: Una realidad ficcionada» (Cuarto Propio, 2015).",
+    ],
+    researchAreas: "Narcocultura, literatura latinoamericana contemporánea, música urbana, estudios de género y estudios culturales",
+    links: { scholar: "https://scholar.google.com/citations?user=eyfajWsAAAAJ&hl=es" },
+  },
+  {
+    name: "Angela Cifuentes",
+    slug: "angela-cifuentes-astete",
+    role: "Investigadora Postdoctoral en Género, UTFSM (Campus San Joaquín)",
+    photoUrl: `${IMG}/2026/03/Foto-Angela.jpeg`,
+    degrees: [
+      "Psicóloga, Universidad de Santiago de Chile",
+      "Magíster en Psicología Clínica de Adultos, Universidad de Chile",
+      "Doctora en Ciencias Sociales, Universidad de Chile",
+      "Doctora en Antropología y Comunicación, Universitat Rovira i Virgili (co-tutela)",
+    ],
+    bio: [
+      "Actualmente es Investigadora Postdoctoral en Género en la Universidad Técnica Federico Santa María, Campus San Joaquín, y docente de la cátedra «Teorías Feministas y Equidad de Género» en el Departamento de Estudios Humanísticos USM.",
+      "Se adjudicó un proyecto FONDECYT Postdoctoral ANID 2026 sobre cuidado de la salud mental estudiantil en universidades chilenas. Es Investigadora Asociada del LaPSoS (Universidad de Chile), miembro externo del MARC (Universitat Rovira i Virgili) e integrante de la red Non conformes. Durante 15 años se ha desempeñado como psicóloga clínica/psicoanalista en contextos institucionales públicos y privados.",
+    ],
+    researchAreas: "Epistemologías feministas y economías afectivas; salud mental; psicoanálisis y feminismos; estudios sobre ciencia, tecnología y sociedad",
+    links: {
+      scholar: "https://scholar.google.com/citations?user=WKhfxoEAAAAJ&hl=es",
+      linkedin: "https://www.linkedin.com/in/angela-cifuentes-b95a8422",
+      orcid: "https://orcid.org/0000-0002-1908-9178",
+    },
+  },
+  {
+    name: "Mariana Paludi",
+    slug: "mariana-i-paludi",
+    role: "Profesora Asistente (tenure-track), Departamento de Ingeniería Comercial UTFSM",
+    photoUrl: `${IMG}/2026/03/Foto-Mariana.jpeg`,
+    degrees: [
+      "Licenciada en Administración de Empresas, Universidad de Buenos Aires",
+      "Magíster en Estudios Organizacionales, Universidad de San Andrés",
+      "PhD in Management, Saint Mary's University (Canadá)",
+    ],
+    bio: [
+      "Mariana I. Paludi es académica e investigadora en el área de Comportamiento Organizacional y Estudios Organizacionales Críticos, y Profesora Asistente en el Departamento de Ingeniería Comercial de la Universidad Técnica Federico Santa María.",
+      "Su trayectoria es internacional y transdisciplinaria, con formación en Argentina, Chile y Canadá. Combina docencia, investigación y vinculación con el medio, enfatizando enfoques feministas, decoloniales y críticos aplicados al estudio de organizaciones, trabajo y desigualdades de género.",
+    ],
+    researchAreas: "Género, feminismos y organizaciones; diversidad, equidad e inclusión; estudios organizacionales críticos; feminismo decolonial",
+    links: {
+      website: "https://marianapaludi.com/",
+      scholar: "https://scholar.google.es/citations?hl=es&user=5c2i-VsAAAAJ",
+      linkedin: "https://www.linkedin.com/in/mariana-i-paludi-5405866",
+    },
+  },
+  {
+    name: "Daniel Manzano",
+    slug: "daniel-manzano",
+    role: "Docente de Ciencias Sociales y Coordinador docente del Departamento de Estudios Humanísticos, Campus Santiago UTFSM",
+    photoUrl: `${IMG}/2026/03/Foto-Daniel.jpg`,
+    bio: [
+      "Docente del área de Ciencias Sociales del Departamento de Estudios Humanísticos y, desde 2024, Coordinador docente del mismo Departamento en Campus Santiago de la UTFSM.",
+      "Su trayectoria abarca docencia e investigación en Sociología de la Salud, Sociología Política y de las organizaciones, buscando comprender los cambios socioculturales en torno a los procesos de salud-enfermedad y la acción política del empresariado sanitario en las políticas públicas. Ha publicado sobre el empresariado de la salud, el subsidio a la demanda y la relación entre la industria farmacéutica y las agrupaciones de pacientes.",
+    ],
+    researchAreas: "Sociología de la salud, salud pública, antropología médica y comunicaciones en salud",
+    links: {
+      scholar: "https://scholar.google.com/citations?hl=es&user=zBYr_yQAAAAJ",
+      linkedin: "https://www.linkedin.com/in/daniel-fernando-manzano-m%C3%A9ndez-419961169",
+    },
+  },
+  {
+    name: "Heilym Ramírez",
+    slug: "heilym-camila-ramirez-rico",
+    role: "Académica UTFSM",
+    photoUrl: `${IMG}/2026/03/Foto-Heilym.png`,
+    degrees: [
+      "Ingeniera Electrónica",
+      "Magíster en Ciencias de la Ingeniería con Mención en Ingeniería Eléctrica",
+      "Doctora en Ingeniería Eléctrica",
+    ],
+    bio: [
+      "Doctora en Ingeniería Eléctrica e Ingeniera Electrónica, académica en la Universidad Técnica Federico Santa María. Ha desarrollado investigación aplicada y experimental en visión por computador y sistemas inteligentes, con validaciones en escenarios reales como transporte público y entornos urbanos, integrando técnicas de estimación de pose, aprendizaje supervisado y modelos de detección basados en deep learning.",
+      "Cuenta con experiencia sostenida en docencia universitaria de pregrado y posgrado, dirección de tesis y formación de capital humano avanzado. Mantiene colaboraciones académicas con universidades e instituciones nacionales e internacionales y participa en el desarrollo de propuestas de investigación orientadas a la transferencia de conocimiento y al impacto social de la Inteligencia Artificial.",
+    ],
+    researchAreas: "Inteligencia Artificial, con énfasis en aprendizaje automático y profundo aplicado al reconocimiento de actividades humanas, interacciones sociales y visión por computador",
+    links: {
+      scholar: "https://scholar.google.es/citations?user=yeUCP8UAAAAJ&hl=es",
+      linkedin: "https://www.linkedin.com/in/heilym",
+      orcid: "https://orcid.org/0000-0002-7593-2123",
+    },
+  },
+  {
+    name: "Martha Claros",
+    slug: "martha-claros-vargas",
+    role: "Académica Depto. de Ingeniería de Minas, Metalurgia y Materiales UTFSM",
+    photoUrl: `${IMG}/2026/03/Foto-Martha.jpeg`,
+    degrees: ["Ingeniera Química", "Doctora en Ingeniería de Procesos de Minerales"],
+    bio: [
+      "Doctora en Ingeniería de Procesos Minerales. Realizó un posdoctorado de cuatro años en Europa y tiene experiencia académica e investigativa en varias instituciones de educación superior. Actualmente trabaja a jornada completa en el Departamento de Ingeniería de Minas, Metalurgia y Materiales de la UTFSM, desempeñándose en docencia, investigación y vinculación con el medio.",
+    ],
+    researchAreas: "Síntesis y caracterización de metales, óxidos metálicos y materiales nanoestructurados compuestos, con aplicaciones en ingeniería y procesos de minerales",
+    links: {
+      scholar: "https://scholar.google.cl/citations?hl=en&user=mjJJ5ZQAAAAJ",
+      linkedin: "http://www.linkedin.com/in/martha-claros",
+    },
+  },
+  {
+    name: "Valeria Palma",
+    slug: "valeria-danae-palma-onetto",
+    role: "Académica Depto. de Química y Medio Ambiente UTFSM sede Concepción",
+    photoUrl: `${IMG}/2026/03/Sin-titulo-400-x-400-px-1.png`,
+    degrees: [
+      "Licenciada en Ciencias con Mención en Biología, Universidad de Valparaíso",
+      "Magíster en Ciencias Biológicas, Universidad de Chile",
+      "Doctora en Etología, Université Sorbonne París Nord",
+    ],
+    bio: [
+      "Valeria Palma es entomóloga e investigadora universitaria en Chile, académica en el Departamento de Química y Medio Ambiente de la USM sede Concepción. Imparte docencia en ecología y bioestadística, con propuestas de enseñanza basadas en el aprendizaje activo, la creatividad y la perspectiva de género.",
+      "Ha impulsado espacios de colaboración entre academia y comunidad, además de iniciativas para fomentar la participación de mujeres en áreas STEM. Su perfil combina formación científica, gestión de proyectos y orientación hacia la educación y divulgación.",
+    ],
+    researchAreas: "Uso de insectos como modelos para estudiar comunicación, comportamiento e interacción con el ambiente, integrando biología, ecología química y química ambiental",
+    links: { scholar: "https://scholar.google.com/citations?user=QPCTtBUAAAAJ&hl=es" },
+  },
+  {
+    name: "Claudia Alvarado",
+    slug: "claudia-loreto-alvarado-gatica",
+    role: "Investigadora en Ciencia e Ingeniería de Materiales",
+    photoUrl: `${IMG}/2026/03/Foto-Claudia.jpg`,
+    degrees: [
+      "Químico Industrial y Licenciada en Química, UTEM",
+      "Doctora en Ciencias de la Ingeniería con mención en Ciencia e Ingeniería de Materiales, USACH",
+    ],
+    bio: [
+      "Claudia Alvarado Gatica es Doctora en Ciencias de la Ingeniería con mención en Ciencia e Ingeniería de Materiales de la USACH, Licenciada en Química y Químico Industrial de la UTEM. Su carrera comenzó investigando técnicas de polimerización radicalaria.",
+      "Durante el doctorado se dedicó al estudio de fenómenos de superficie, protección de la corrosión, caracterización electroquímica y materiales avanzados, enfocándose especialmente en materiales de uso aeroespacial.",
+    ],
+    researchAreas: "Corrosión, electroquímica, anodizado, tratamientos superficiales, aleaciones de aluminio y de uso aeroespacial",
+    links: { orcid: "https://orcid.org/0000-0003-2373-0359" },
+  },
+  {
+    name: "Cecilia Reyes",
+    slug: "cecilia-reyes",
+    role: "Subdirectora de Pregrado del Departamento de Informática UTFSM",
+    photoUrl: `${IMG}/2026/04/CECILIA-REYES-PARA-WEB-400x400-1.png`,
+    degrees: [
+      "Ingeniero de Ejecución en Informática, UTFSM",
+      "Magíster en Ingeniería Industrial, Universidad de Chile",
+    ],
+    bio: [
+      "Ha ocupado cargos directivos en el Departamento de Informática, incluyendo la subdirección de pregrado, la dirección del departamento, la dirección de relaciones estudiantiles y jefatura de carrera. Como docente, imparte asignaturas de Bases de Datos, Inteligencia de Negocio y Taller de Desarrollo de Software, esta última culmina con el evento www.feriasoftware.cl.",
+    ],
+    researchAreas: "Bases de Datos, Inteligencia de Negocio, Data Warehouse, OLAP, Data Mining, Desarrollo de Software e Ingeniería para el entretenimiento",
+    links: { website: "https://informatica.usm.cl/lista-de-profesores/cecilia-reyes" },
+  },
 ];
 
 // Recursos (Vínculos, Archivos, Investigaciones, Publicaciones, Datos).

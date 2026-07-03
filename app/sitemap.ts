@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
-import { getPostSlugs, getResourceSlugs } from "@/lib/api";
-import { fallbackPosts, fallbackResources } from "@/lib/fallback";
+import { getPostSlugs, getResourceSlugs, getTeamSlugs } from "@/lib/api";
+import { fallbackPosts, fallbackResources, fallbackTeam } from "@/lib/fallback";
 import { basePathForType } from "@/lib/sections";
 import type { ResourceType } from "@/lib/types";
 
@@ -33,6 +33,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...sanitySlugs,
   ]);
 
+  // Rutas de detalle de personas del equipo (/quienes-somos/slug).
+  const sanityTeamSlugs = await getTeamSlugs();
+  const teamSlugs = new Set<string>([
+    ...fallbackTeam.map((m) => m.slug),
+    ...sanityTeamSlugs,
+  ]);
+
   // Rutas de detalle de recursos (por tipo → /seccion/slug).
   const resourceEntries = await Promise.all(
     RESOURCE_TYPES.map(async (type) => {
@@ -59,6 +66,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
     ...resourceEntries.flat().map((path) => ({
       url: `${SITE_URL}${path}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
+    ...Array.from(teamSlugs).map((slug) => ({
+      url: `${SITE_URL}/quienes-somos/${slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.5,
     })),

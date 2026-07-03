@@ -33,10 +33,25 @@ export const postSlugsQuery = groq`
   *[_type == "post" && defined(slug.current)].slug.current
 `;
 
+export const teamFields = groq`
+  _id, name, "slug": slug.current, role, photo, degrees, bio,
+  researchAreas, links, order
+`;
+
 export const teamQuery = groq`
   *[_type == "teamMember"] | order(order asc, name asc) {
-    _id, name, "slug": slug.current, role, photo, bio, order
+    ${teamFields}
   }
+`;
+
+export const teamMemberBySlugQuery = groq`
+  *[_type == "teamMember" && slug.current == $slug][0] {
+    ${teamFields}
+  }
+`;
+
+export const teamSlugsQuery = groq`
+  *[_type == "teamMember" && defined(slug.current)].slug.current
 `;
 
 export const aboutQuery = groq`

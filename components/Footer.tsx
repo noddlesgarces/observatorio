@@ -101,14 +101,11 @@ export function Footer({ settings }: { settings?: SiteSettings | null }) {
       </Container>
 
       <div className="border-t border-white/10">
-        <Container className="flex flex-col items-center justify-between gap-3 py-6 text-xs text-white/55 sm:flex-row">
+        <Container className="py-6 text-center text-xs text-white/55">
           <p>
             © {year} Observatorio de Género en Ciencia e Ingeniería · Universidad
             Técnica Federico Santa María
           </p>
-          <Link href="/studio" className="hover:text-white/80">
-            Administración
-          </Link>
         </Container>
       </div>
     </footer>

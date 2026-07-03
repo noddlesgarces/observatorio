@@ -130,8 +130,12 @@ async function seed() {
       _id: id,
       _type: "teamMember",
       name: m.name,
-      slug: { _type: "slug", current: slugify(m.name) },
+      slug: { _type: "slug", current: m.slug },
       role: m.role,
+      degrees: m.degrees,
+      bio: m.bio ? toBlocks(m.bio) : undefined,
+      researchAreas: m.researchAreas,
+      links: m.links,
       order: i,
       photo: imageField(photoAsset, m.name),
     });
