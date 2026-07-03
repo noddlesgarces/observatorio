@@ -74,6 +74,12 @@ export type HomePage = {
   missionTitle?: string;
   missionText?: string;
   missionLinkLabel?: string;
+  newsEyebrow?: string;
+  newsTitle?: string;
+  newsText?: string;
+  newsLinkLabel?: string;
+  resourcesEyebrow?: string;
+  resourcesTitle?: string;
   resourceCards?: { title?: string; description?: string; href?: string }[];
   contactTitle?: string;
   contactText?: string;

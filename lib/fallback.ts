@@ -481,7 +481,7 @@ export const fallbackResources: FallbackResource[] = [
     title: "Teorías Feministas USM",
     description:
       "Cátedra e iniciativa de teorías feministas en la USM. Instagram: @teoriasfeministas.usm",
-    imageUrl: `${IMG}/2026/06/502315664_17854715622462798_7366874024478353559_n-150x150.jpg`,
+    imageUrl: `${IMG}/2026/04/502315664_17854715622462798_7366874024478353559_n.jpg`,
     externalUrl: "https://www.instagram.com/teoriasfeministas.usm/",
   },
   {
@@ -490,7 +490,7 @@ export const fallbackResources: FallbackResource[] = [
     title: "Sindicato Afrodita",
     description:
       "Organización sindical feminista. Instagram: @sindicato_afrodita",
-    imageUrl: `${IMG}/2021/10/246861175_183671413874786_1494638313189891935_n-150x150.jpg`,
+    imageUrl: `${IMG}/2026/04/246861175_183671413874786_1494638313189891935_n.jpg`,
     externalUrl: "https://www.instagram.com/sindicato_afrodita/",
   },
   {
@@ -499,7 +499,7 @@ export const fallbackResources: FallbackResource[] = [
     title: "Artículos de interés",
     description:
       "Recursos como la «Guía ilustrada para una comunicación sin estereotipos de género» del Ministerio Secretaría General de Gobierno.",
-    imageUrl: `${IMG}/2016/11/Screen-Shot-2016-11-21-at-12.16.21-PM-150x150.png`,
+    imageUrl: `${IMG}/2016/10/Screen-Shot-2016-11-21-at-12.16.21-PM.png`,
     body: [
       "Selección de artículos y recursos de interés, entre ellos la «Guía ilustrada para una comunicación sin estereotipos de género» del Ministerio Secretaría General de Gobierno de Chile.",
     ],
@@ -510,7 +510,7 @@ export const fallbackResources: FallbackResource[] = [
     title: "Eventos internacionales de mujeres",
     description:
       "Referencias a eventos como el Seminario Fazendo Gênero, encuentro trienal de mujeres de diversos campos.",
-    imageUrl: `${IMG}/2016/11/Screen-Shot-2016-11-21-at-11.51.22-AM-150x150.png`,
+    imageUrl: `${IMG}/2016/10/Screen-Shot-2016-11-21-at-11.51.22-AM.png`,
     body: [
       "Referencias a eventos internacionales de mujeres, como el Seminario Fazendo Gênero, encuentro trienal que reúne a mujeres de diversos campos.",
     ],
@@ -521,7 +521,7 @@ export const fallbackResources: FallbackResource[] = [
     title: "Mujeres en la informática",
     description:
       "Women in Technology, organización estadounidense enfocada en el avance de las mujeres en tecnología.",
-    imageUrl: `${IMG}/2016/11/Screen-Shot-2016-11-21-at-12.08.52-PM-150x150.png`,
+    imageUrl: `${IMG}/2016/10/Screen-Shot-2016-11-21-at-12.08.52-PM.png`,
     body: [
       "Women in Technology es una organización estadounidense enfocada en promover el avance de las mujeres en la tecnología.",
     ],
@@ -542,6 +542,13 @@ export const fallbackHome = {
   missionText:
     "Somos una unidad interdisciplinaria de la USM dedicada a la investigación, la reflexión crítica y la acción sobre las relaciones de género en la ciencia y la tecnología. Con más de una década de trabajo, hemos transitado desde el foco en la inclusión hacia una perspectiva intercultural que busca transformar las condiciones estructurales y simbólicas del quehacer académico.",
   missionLinkLabel: "Conoce nuestra historia",
+  newsEyebrow: "Actualidad",
+  newsTitle: "Últimas noticias",
+  newsText:
+    "Actividades, investigaciones y reflexiones recientes del Observatorio.",
+  newsLinkLabel: "Ver todas",
+  resourcesEyebrow: "Recursos",
+  resourcesTitle: "Explora nuestro trabajo",
   resourceCards: [
     {
       title: "Investigaciones",

@@ -7,6 +7,7 @@ export const homePage = defineType({
   groups: [
     { name: "hero", title: "Portada (Hero)" },
     { name: "mission", title: "Bloque misión" },
+    { name: "news", title: "Sección noticias" },
     { name: "resources", title: "Tarjetas de recursos" },
     { name: "contact", title: "Llamado a contacto" },
   ],
@@ -49,7 +50,25 @@ export const homePage = defineType({
       type: "string",
       group: "mission",
     }),
+    // Sección noticias
+    defineField({ name: "newsEyebrow", title: "Antetítulo", type: "string", group: "news" }),
+    defineField({ name: "newsTitle", title: "Título", type: "string", group: "news" }),
+    defineField({
+      name: "newsText",
+      title: "Descripción",
+      type: "text",
+      rows: 2,
+      group: "news",
+    }),
+    defineField({
+      name: "newsLinkLabel",
+      title: "Enlace «ver todas» (texto)",
+      type: "string",
+      group: "news",
+    }),
     // Tarjetas de recursos
+    defineField({ name: "resourcesEyebrow", title: "Antetítulo", type: "string", group: "resources" }),
+    defineField({ name: "resourcesTitle", title: "Título", type: "string", group: "resources" }),
     defineField({
       name: "resourceCards",
       title: "Tarjetas de recursos",

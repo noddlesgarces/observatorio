@@ -24,7 +24,7 @@ export default async function HomePage() {
         featured={featured}
         content={{
           badge: h.heroBadge,
-          title: home?.heroTitle,
+          title: h.heroTitle,
           subtitle: h.heroSubtitle,
           ctaPrimary: h.heroCtaPrimary,
           ctaSecondary: h.heroCtaSecondary,
@@ -67,10 +67,10 @@ export default async function HomePage() {
       <section className="py-20">
         <Container>
           <SectionHeading
-            eyebrow="Actualidad"
-            title="Últimas noticias"
-            description="Actividades, investigaciones y reflexiones recientes del Observatorio."
-            link={{ href: "/noticias", label: "Ver todas" }}
+            eyebrow={h.newsEyebrow}
+            title={h.newsTitle}
+            description={h.newsText}
+            link={{ href: "/noticias", label: h.newsLinkLabel }}
           />
           <div className="mt-10 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {latest.map((post, i) => (
@@ -83,7 +83,10 @@ export default async function HomePage() {
       {/* Recursos */}
       <section className="bg-soft py-20">
         <Container>
-          <SectionHeading eyebrow="Recursos" title="Explora nuestro trabajo" />
+          <SectionHeading
+            eyebrow={h.resourcesEyebrow}
+            title={h.resourcesTitle}
+          />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {resources.map((r) => (
               <Link

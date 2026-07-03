@@ -187,6 +187,12 @@ async function seed() {
     missionTitle: fallbackHome.missionTitle,
     missionText: fallbackHome.missionText,
     missionLinkLabel: fallbackHome.missionLinkLabel,
+    newsEyebrow: fallbackHome.newsEyebrow,
+    newsTitle: fallbackHome.newsTitle,
+    newsText: fallbackHome.newsText,
+    newsLinkLabel: fallbackHome.newsLinkLabel,
+    resourcesEyebrow: fallbackHome.resourcesEyebrow,
+    resourcesTitle: fallbackHome.resourcesTitle,
     resourceCards: fallbackHome.resourceCards.map((c, i) => ({
       _key: `card${i}`,
       ...c,

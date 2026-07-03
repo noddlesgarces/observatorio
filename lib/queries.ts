@@ -71,6 +71,8 @@ export const homeQuery = groq`
   *[_type == "homePage"][0] {
     heroBadge, heroTitle, heroSubtitle, heroCtaPrimary, heroCtaSecondary,
     missionEyebrow, missionTitle, missionText, missionLinkLabel,
+    newsEyebrow, newsTitle, newsText, newsLinkLabel,
+    resourcesEyebrow, resourcesTitle,
     resourceCards, contactTitle, contactText, contactButton
   }
 `;
